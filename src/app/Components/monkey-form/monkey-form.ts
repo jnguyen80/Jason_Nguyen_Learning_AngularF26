@@ -17,6 +17,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { Monkey } from '../../shared/models/monkey';
 import { MonkeyService } from '../../services/monkey';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import {
   noWhitespaceValidator,
   nameNotFamilyValidator,
@@ -36,11 +37,11 @@ import {
   styleUrl: './monkey-form.css',
   templateUrl: './monkey-form.html',
 })
-
 export class MonkeyForm {
   private fb = inject(FormBuilder);
   private monkeyService = inject(MonkeyService);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   id = input<string>();
 
@@ -92,8 +93,10 @@ export class MonkeyForm {
 
     if (this.isEditMode()) {
       this.monkeyService.updateMonkey({ id, ...formValue });
+      this.snackBar.open('Monkey updated', 'Close', { duration: 3000 });
     } else {
       this.monkeyService.addMonkey({ id, ...formValue });
+      this.snackBar.open('Monkey added', 'Close', { duration: 3000 });
     }
 
     this.monkeyForm.reset();

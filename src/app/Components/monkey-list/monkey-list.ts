@@ -6,6 +6,7 @@ import { MonkeyService } from '../../services/monkey';
 import { MonkeyForm } from '../monkey-form/monkey-form';
 import { ShortenPipe } from '../../pipes/shorten-pipe';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 // import { Highlight } from '../../directives/highlight';
 
 @Component({
@@ -16,6 +17,8 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 })
 export class MonkeyList {
   private monkeyService = inject(MonkeyService);
+
+  private snackBar = inject(MatSnackBar);
 
   protected monkeys = this.monkeyService.monkeyList;
 
@@ -37,6 +40,7 @@ export class MonkeyList {
     console.log(event);
     if (event.action === 'removed') {
       this.monkeyService.removeMonkey(event.id);
+      this.snackBar.open('Monkey deleted', 'Close', { duration: 3000 });
     }
   }
 
@@ -49,6 +53,7 @@ export class MonkeyList {
       status: 'Least Concern',
       hasCoolTricks: true,
     });
+    this.snackBar.open('Monkey added', 'Close', { duration: 3000 });
   }
 
   protected pageIndex = signal(0);

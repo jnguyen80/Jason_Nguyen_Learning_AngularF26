@@ -4,7 +4,7 @@
   <p>Region: {{ m.region }}</p>
   <p>Status: {{ m.status }}</p>
 
-  <button type="button" (click)="saved.toggle(m.id)">
+  <button type="button" (click)="toggleSaved(m.id)">
     {{ saved.isSaved(m.id) ? 'Unsave' : 'Save' }}
   </button>
 
