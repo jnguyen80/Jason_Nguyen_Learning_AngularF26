@@ -1,62 +1,64 @@
 <h2>{{ isEditMode() ? 'Edit Monkey' : 'Add Monkey' }}</h2>
 
 <form class="monkey-form" [formGroup]="monkeyForm" (ngSubmit)="onSubmit()">
-  <label>
-    Name
-    <input type="text" formControlName="name" #firstField/>
-  </label>
-  @if (monkeyForm.controls.name.touched) {
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput type="text" formControlName="name" #firstField />
+    <mat-hint>At least 2 characters</mat-hint>
     @if (monkeyForm.controls.name.hasError('required')) {
-      <p class="error">Name is required.</p>
+      <mat-error>Name is required.</mat-error>
+    } @else if (monkeyForm.controls.name.hasError('minlength')) {
+      <mat-error>Name must be at least 2 characters.</mat-error>
+    } @else if (monkeyForm.controls.name.hasError('whitespace')) {
+      <mat-error>Name cannot be only spaces.</mat-error>
     }
-    @if (monkeyForm.controls.name.hasError('minlength')){
-      <p class="error">Name must be at least 2 characters.</p>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Family</mat-label>
+    <input matInput type="text" formControlName="family" />
+    @if (monkeyForm.controls.family.hasError('required')) {
+      <mat-error>Family is required.</mat-error>
     }
-    @if (monkeyForm.controls.name.hasError('whitespace')){
-      <p class="error">Name cannot be only spaces.</p>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Region</mat-label>
+    <input matInput type="text" formControlName="region" />
+    <mat-hint>Where it lives in the wild</mat-hint>
+    @if (monkeyForm.controls.region.hasError('required')) {
+      <mat-error>Region is required.</mat-error>
     }
-  }
+  </mat-form-field>
 
-  <label>
-    Family
-    <input type="text" formControlName="family" />
-  </label>
-  @if (monkeyForm.controls.family.touched && monkeyForm.controls.family.hasError('required')) {
-    <p class="error">Family is required.</p>
-  }
-
-  <label>
-    Region
-    <input type="text" formControlName="region" />
-  </label>
-  @if (monkeyForm.controls.region.touched && monkeyForm.controls.region.hasError('required')) {
-    <p class="error">Region is required.</p>
-  }
-
-  @if (monkeyForm.hasError('nameMatchesFamily') &&
+  @if (
+    monkeyForm.hasError('nameMatchesFamily') &&
     monkeyForm.controls.name.touched &&
     monkeyForm.controls.family.touched
     ) {
     <p class="error">Name and family cannot be the same thing.</p>
   }
 
-  <label>
-    Status
-    <select formControlName="status">
-      <option value="Critically Endangered">Critically Endangered</option>
-      <option value="Endangered">Endangered</option>
-      <option value="Vulnerable">Vulnerable</option>
-      <option value="Near Threatened">Near Threatened</option>
-      <option value="Least Concern">Least Concern</option>
-    </select>
-  </label>
+  <mat-form-field>
+    <mat-label>Status</mat-label>
+    <mat-select formControlName="status">
+      <mat-option value="Critically Endangered">Critically Endangered</mat-option>
+      <mat-option value="Endangered">Endangered</mat-option>
+      <mat-option value="Vulnerable">Vulnerable</mat-option>
+      <mat-option value="Near Threatened">Near Threatened</mat-option>
+      <mat-option value="Least Concern">Least Concern</mat-option>
+    </mat-select>
+  </mat-form-field>
 
-  <label class="checkbox">
-    <input type="checkbox" formControlName="hasCoolTricks" />
-    Has cool tricks
-  </label>
+  <mat-checkbox formControlName="hasCoolTricks">Has cool tricks</mat-checkbox>
 
-  <button type="submit" [disabled]="monkeyForm.invalid">
-    {{ isEditMode() ? 'Save Changes' : 'Add Monkey' }}
-  </button>
+  <div class="actions">
+    <button matButton="filled" type="submit" [disabled]="monkeyForm.invalid">
+      {{ isEditMode() ? 'Save Changes' : 'Add Monkey' }}
+    </button>
+
+    @if (isEditMode()) {
+      <a matButton="outlined" routerLink="/monkeys">Cancel</a>
+    }
+  </div>
 </form>

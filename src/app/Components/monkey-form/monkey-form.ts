@@ -1,6 +1,20 @@
-import { Component, ElementRef, afterNextRender, computed, effect, inject, input, viewChild, } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
 import { Monkey } from '../../shared/models/monkey';
 import { MonkeyService } from '../../services/monkey';
 import {
@@ -9,11 +23,20 @@ import {
 } from '../../shared/validator/monkey-validator';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatCheckboxModule,
+    MatButtonModule,
+  ],
   selector: 'app-monkey-form',
   styleUrl: './monkey-form.css',
   templateUrl: './monkey-form.html',
 })
+
 export class MonkeyForm {
   private fb = inject(FormBuilder);
   private monkeyService = inject(MonkeyService);
