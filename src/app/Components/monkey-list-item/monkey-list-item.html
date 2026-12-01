@@ -1,29 +1,42 @@
-<h2>{{ monkey().name | titlecase}}</h2>
+<mat-card>
+  <mat-card-content>
+    <h2>{{ monkey().name | titlecase}}</h2>
 
-@switch (monkey().status) {
-<!--  @case ('Chimpanzee') {<span class="badge chimpanzee">Chimpanzee</span>}-->
-<!--  @case ('Orangutan') {<span class="badge orangutan">Orangutan</span>}-->
-<!--  @case ('Gorilla') {<span class="badge gorilla">Gorilla</span>}-->
-<!--  @case ('Baboon') {<span class="badge baboon">Baboon</span>}-->
-  @case ('Critically Endangered') {<span class="badge critical">Critically Endangered</span>}
-  @case ('Endangered') {<span class="badge endangered">Endangered</span>}
-  @case ('Vulnerable') {<span class="badge vulnerable">Vulnerable</span>}
-  @default {<span class="badge">{{ monkey().status }}</span>}
-}
+    @switch (monkey().status) {
+      <!--  @case ('Chimpanzee') {<span class="badge chimpanzee">Chimpanzee</span>}-->
+        <!--  @case ('Orangutan') {<span class="badge orangutan">Orangutan</span>}-->
+        <!--  @case ('Gorilla') {<span class="badge gorilla">Gorilla</span>}-->
+        <!--  @case ('Baboon') {<span class="badge baboon">Baboon</span>}-->
+      @case ('Critically Endangered') {<span class="badge critical">Critically Endangered</span>}
+      @case ('Endangered') {<span class="badge endangered">Endangered</span>}
+      @case ('Vulnerable') {<span class="badge vulnerable">Vulnerable</span>}
+      @default {<span class="badge">{{ monkey().status }}</span>}
+    }
 
-<p>Family: {{ monkey().family }}</p>
-<p>Region: {{ monkey().region | uppercase}}</p>
-<p>Risk: {{ monkey().status | statusLabel | uppercase}}</p>
+    <p>Family: {{ monkey().family }}</p>
+    <p>Region: {{ monkey().region | uppercase}}</p>
+    <p>Risk: {{ monkey().status | statusLabel | uppercase}}</p>
 
-@if (monkey().hasCoolTricks !== undefined) {
-  <p>Has cool tricks: {{ monkey().hasCoolTricks ? 'Yes' : 'No' }}</p>
-} @else {
-  <p>The monkey's tricks are unknown</p>
-}
+    @if (monkey().hasCoolTricks !== undefined) {
+      <p>Has cool tricks: {{ monkey().hasCoolTricks ? 'Yes' : 'No' }}</p>
+    } @else {
+      <p>The monkey's tricks are unknown</p>
+    }
 
-<button (click)="open()">Open</button>
-<button (click)="favourite()">Favourite</button>
-<button type="button" appConfirm="Remove this monkey?" (confirmed)="remove()">Remove</button>
+    <button matButton type="button" (click)="open()">Open</button>
 
-<a [routerLink]="['/monkeys', monkey().id]">Details </a>
-<a [routerLink]="['/monkeys', 'edit', monkey().id]">Edit </a>
+    <button
+      matIconButton
+      type="button"
+      [attr.aria-label]="'Favourite ' + monkey().name"
+      (click)="favourite()"
+    >
+      <mat-icon>favorite</mat-icon>
+    </button>
+
+    <button matButton type="button" appConfirm="Remove this monkey?" (confirmed)="remove()">Remove</button>
+
+    <a matButton [routerLink]="['/monkeys', monkey().id]">Details</a>
+    <a matButton [routerLink]="['/monkeys', 'edit', monkey().id]">Edit</a>
+  </mat-card-content>
+</mat-card>

@@ -1,19 +1,32 @@
-<nav xmlns="http://www.w3.org/1999/html">
-  <a routerLink="/monkeys">Monkeys</a>
+<mat-toolbar>
+  <a matButton routerLink="/monkeys">Monkeys</a>
 
-  <button (click)="guardSettings.toggle()">
+  <a matButton routerLink="/saved">
+    <span
+      [matBadge]="saved.savedIds().length"
+      [matBadgeHidden]="saved.savedIds().length === 0"
+      matBadgeOverlap="false"
+    >Saved</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  <button matButton type="button" (click)="guardSettings.toggle()">
     {{ guardSettings.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
   </button>
 
   <span>Editing is {{ guardSettings.guardEnabled() ? 'locked' : 'unlocked' }}</span>
 
-  <a routerLink="/saved">Saved ({{ saved.savedIds().length }})</a>
-
-  <button (click)="prefs.toggleDark()">
-    {{ prefs.dark() ? 'Light mode' : 'Dark mode' }}
+  <button
+    matIconButton
+    type="button"
+    [attr.aria-label]="prefs.dark() ? 'Switch to light mode' : 'Switch to dark mode'"
+    (click)="prefs.toggleDark()"
+  >
+    <mat-icon>{{ prefs.dark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
   </button>
+</mat-toolbar>
 
-  @if (loading.isLoading()) {
-    <span>Loading...</span>
-  }
-</nav>
+@if (loading.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}

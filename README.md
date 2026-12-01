@@ -124,3 +124,9 @@ on the page.
 
 ## Angular Material
 I chose the HEX colour #8B5E3C as my primary colour. It represents the brown of a monkey's fur, which fits an app about primates
+
+mat-toolbar: The app header in the navbar
+mat-card: Each monkey in the list (monkey-list-item)
+mat-icon: The favourite button on each card and the dark mode button in the navbar
+mat-progress-bar: The navbar, while requests are loading
+matBadge: The saved count on the Saved link in the navbar
