@@ -130,3 +130,9 @@ mat-card: Each monkey in the list (monkey-list-item)
 mat-icon: The favourite button on each card and the dark mode button in the navbar
 mat-progress-bar: The navbar, while requests are loading
 matBadge: The saved count on the Saved link in the navbar
+
+## Pagination
+
+I used client-side paging, because the API returns the whole list in one request.
+The paginator shows the current page with a computed() that slices the full list.
+My list has no search or filter, so there is no case where the page needs to reset to the first page.

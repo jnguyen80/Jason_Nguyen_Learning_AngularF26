@@ -1,14 +1,15 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { SlicePipe, TitleCasePipe } from '@angular/common';
 import { MonkeyListItem } from '../monkey-list-item/monkey-list-item';
 import { MonkeyEvent } from '../../shared/models/monkey-event';
 import { MonkeyService } from '../../services/monkey';
 import { MonkeyForm } from '../monkey-form/monkey-form';
 import { ShortenPipe } from '../../pipes/shorten-pipe';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 // import { Highlight } from '../../directives/highlight';
 
 @Component({
-  imports: [MonkeyListItem, MonkeyForm, SlicePipe, TitleCasePipe, ShortenPipe],
+  imports: [MonkeyListItem, MonkeyForm, SlicePipe, TitleCasePipe, ShortenPipe, MatPaginatorModule],
   selector: 'app-monkey-list',
   styleUrl: './monkey-list.css',
   templateUrl: './monkey-list.html',
@@ -48,5 +49,19 @@ export class MonkeyList {
       status: 'Least Concern',
       hasCoolTricks: true,
     });
+  }
+
+  protected pageIndex = signal(0);
+  protected pageSize = signal(5);
+  protected pageSizeOptions = [5, 10, 20];
+
+  protected pagedMonkeys = computed(() => {
+    const start = this.pageIndex() * this.pageSize();
+    return this.monkeys().slice(start, start + this.pageSize());
+  });
+
+  protected onPage(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
   }
 }
