@@ -121,3 +121,6 @@ created and would be inconvenient to set up again after a refresh. The reason wh
 the API is due to it being fetched fresh on every page that is loaded. Something that must never be stored
 in a localStorage is anything private such as login or passwords because any script that is running can be read
 on the page.
+
+## Angular Material
+I chose the HEX colour #8B5E3C as my primary colour. It represents the brown of a monkey's fur, which fits an app about primates
